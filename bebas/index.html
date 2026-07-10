@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MathBlitz - Game matematika interaktif dengan berbagai mode permainan dan tingkat kesulitan. Asah kemampuan matematikamu!">
+    <title>MathBlitz ⚡ Game Matematika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation" id="bgAnimation"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- ============ HOME SCREEN ============ -->
+        <section class="screen screen--home active" id="screenHome">
+            <div class="home-content">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <span class="logo-symbol">⚡</span>
+                    </div>
+                    <h1 class="logo-text">
+                        <span class="logo-math">Math</span><span class="logo-blitz">Blitz</span>
+                    </h1>
+                    <p class="logo-tagline">Asah Otakmu. Taklukkan Angka.</p>
+                </div>
+
+                <div class="home-stats-bar">
+                    <div class="stat-pill">
+                        <span class="stat-pill__icon">🏆</span>
+                        <span class="stat-pill__label">Skor Tertinggi</span>
+                        <span class="stat-pill__value" id="homeHighScore">0</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-pill__icon">🔥</span>
+                        <span class="stat-pill__label">Streak Terbaik</span>
+                        <span class="stat-pill__value" id="homeBestStreak">0</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-pill__icon">🎮</span>
+                        <span class="stat-pill__label">Total Main</span>
+                        <span class="stat-pill__value" id="homeTotalGames">0</span>
+                    </div>
+                </div>
+
+                <!-- Game Mode Selection -->
+                <div class="section-label">Pilih Mode</div>
+                <div class="mode-grid">
+                    <button class="mode-card selected" data-mode="addition" id="modeAddition">
+                        <div class="mode-card__icon">➕</div>
+                        <div class="mode-card__name">Penjumlahan</div>
+                        <div class="mode-card__desc">Tambah angka</div>
+                    </button>
+                    <button class="mode-card" data-mode="subtraction" id="modeSubtraction">
+                        <div class="mode-card__icon">➖</div>
+                        <div class="mode-card__name">Pengurangan</div>
+                        <div class="mode-card__desc">Kurangi angka</div>
+                    </button>
+                    <button class="mode-card" data-mode="multiplication" id="modeMultiplication">
+                        <div class="mode-card__icon">✖️</div>
+                        <div class="mode-card__name">Perkalian</div>
+                        <div class="mode-card__desc">Kali angka</div>
+                    </button>
+                    <button class="mode-card" data-mode="division" id="modeDivision">
+                        <div class="mode-card__icon">➗</div>
+                        <div class="mode-card__name">Pembagian</div>
+                        <div class="mode-card__desc">Bagi angka</div>
+                    </button>
+                    <button class="mode-card mode-card--special" data-mode="mixed" id="modeMixed">
+                        <div class="mode-card__icon">🎲</div>
+                        <div class="mode-card__name">Campuran</div>
+                        <div class="mode-card__desc">Semua operasi</div>
+                    </button>
+                    <button class="mode-card mode-card--special" data-mode="speed" id="modeSpeed">
+                        <div class="mode-card__icon">⚡</div>
+                        <div class="mode-card__name">Speed Run</div>
+                        <div class="mode-card__desc">Waktu singkat!</div>
+                    </button>
+                </div>
+
+                <!-- Difficulty Selection -->
+                <div class="section-label">Tingkat Kesulitan</div>
+                <div class="difficulty-row">
+                    <button class="diff-btn selected" data-difficulty="easy" id="diffEasy">
+                        <span class="diff-btn__emoji">😊</span>
+                        <span class="diff-btn__text">Mudah</span>
+                    </button>
+                    <button class="diff-btn" data-difficulty="medium" id="diffMedium">
+                        <span class="diff-btn__emoji">🤔</span>
+                        <span class="diff-btn__text">Sedang</span>
+                    </button>
+                    <button class="diff-btn" data-difficulty="hard" id="diffHard">
+                        <span class="diff-btn__emoji">🔥</span>
+                        <span class="diff-btn__text">Sulit</span>
+                    </button>
+                </div>
+
+                <!-- Start Button -->
+                <button class="btn-start" id="btnStart">
+                    <span class="btn-start__text">MULAI BERMAIN</span>
+                    <span class="btn-start__icon">🚀</span>
+                    <div class="btn-start__shine"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ GAME SCREEN ============ -->
+        <section class="screen screen--game" id="screenGame">
+            <!-- Top Bar -->
+            <div class="game-topbar">
+                <div class="topbar-left">
+                    <button class="btn-back" id="btnBack" title="Kembali">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <div class="game-mode-label" id="gameModeLabel">Penjumlahan</div>
+                </div>
+                <div class="topbar-center">
+                    <div class="score-display">
+                        <span class="score-display__label">SKOR</span>
+                        <span class="score-display__value" id="gameScore">0</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="streak-badge" id="streakBadge">
+                        <span class="streak-badge__fire">🔥</span>
+                        <span class="streak-badge__count" id="streakCount">0</span>
+                    </div>
+                    <div class="combo-badge hidden" id="comboBadge">
+                        <span class="combo-badge__text">x<span id="comboMultiplier">2</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timer Bar -->
+            <div class="timer-bar-container">
+                <div class="timer-bar" id="timerBar"></div>
+                <span class="timer-text" id="timerText">30</span>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-info">
+                <span id="questionProgress">1 / 20</span>
+            </div>
+
+            <!-- Question Area -->
+            <div class="question-area">
+                <div class="question-card" id="questionCard">
+                    <div class="question-number" id="questionNum">Soal 1</div>
+                    <div class="question-expression">
+                        <span class="operand" id="operandA">12</span>
+                        <span class="operator" id="operator">+</span>
+                        <span class="operand" id="operandB">8</span>
+                        <span class="equals">=</span>
+                        <span class="answer-placeholder">?</span>
+                    </div>
+                </div>
+
+                <!-- Feedback Overlay -->
+                <div class="feedback-overlay hidden" id="feedbackOverlay">
+                    <div class="feedback-icon" id="feedbackIcon">✅</div>
+                    <div class="feedback-text" id="feedbackText">Benar!</div>
+                    <div class="feedback-points" id="feedbackPoints">+10</div>
+                </div>
+            </div>
+
+            <!-- Answer Input -->
+            <div class="answer-section">
+                <div class="answer-input-wrapper">
+                    <input type="number" class="answer-input" id="answerInput" placeholder="Jawaban..." autocomplete="off" inputmode="numeric">
+                    <button class="btn-submit" id="btnSubmit">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+                <div class="answer-hint" id="answerHint">Tekan Enter untuk jawab</div>
+            </div>
+
+            <!-- Quick Number Pad (Mobile) -->
+            <div class="numpad" id="numpad">
+                <button class="numpad-btn" data-num="1">1</button>
+                <button class="numpad-btn" data-num="2">2</button>
+                <button class="numpad-btn" data-num="3">3</button>
+                <button class="numpad-btn" data-num="4">4</button>
+                <button class="numpad-btn" data-num="5">5</button>
+                <button class="numpad-btn" data-num="6">6</button>
+                <button class="numpad-btn" data-num="7">7</button>
+                <button class="numpad-btn" data-num="8">8</button>
+                <button class="numpad-btn" data-num="9">9</button>
+                <button class="numpad-btn numpad-btn--negative" data-num="-">−</button>
+                <button class="numpad-btn" data-num="0">0</button>
+                <button class="numpad-btn numpad-btn--delete" data-num="del">⌫</button>
+            </div>
+        </section>
+
+        <!-- ============ RESULTS SCREEN ============ -->
+        <section class="screen screen--results" id="screenResults">
+            <div class="results-content">
+                <div class="results-header">
+                    <div class="results-emoji" id="resultsEmoji">🎉</div>
+                    <h2 class="results-title" id="resultsTitle">Luar Biasa!</h2>
+                    <p class="results-subtitle" id="resultsSubtitle">Kamu menyelesaikan semua soal!</p>
+                </div>
+
+                <div class="results-score-ring">
+                    <svg class="score-ring" viewBox="0 0 160 160">
+                        <circle class="score-ring__bg" cx="80" cy="80" r="70" />
+                        <circle class="score-ring__fill" cx="80" cy="80" r="70" id="scoreRingFill" />
+                    </svg>
+                    <div class="score-ring__inner">
+                        <div class="score-ring__percent" id="scorePercent">0%</div>
+                        <div class="score-ring__label">Akurasi</div>
+                    </div>
+                </div>
+
+                <div class="results-stats-grid">
+                    <div class="result-stat-card">
+                        <div class="result-stat-card__icon">⭐</div>
+                        <div class="result-stat-card__value" id="resultScore">0</div>
+                        <div class="result-stat-card__label">Total Skor</div>
+                    </div>
+                    <div class="result-stat-card">
+                        <div class="result-stat-card__icon">✅</div>
+                        <div class="result-stat-card__value" id="resultCorrect">0</div>
+                        <div class="result-stat-card__label">Benar</div>
+                    </div>
+                    <div class="result-stat-card">
+                        <div class="result-stat-card__icon">❌</div>
+                        <div class="result-stat-card__value" id="resultWrong">0</div>
+                        <div class="result-stat-card__label">Salah</div>
+                    </div>
+                    <div class="result-stat-card">
+                        <div class="result-stat-card__icon">🔥</div>
+                        <div class="result-stat-card__value" id="resultStreak">0</div>
+                        <div class="result-stat-card__label">Streak Terbaik</div>
+                    </div>
+                    <div class="result-stat-card">
+                        <div class="result-stat-card__icon">⏱️</div>
+                        <div class="result-stat-card__value" id="resultTime">0s</div>
+                        <div class="result-stat-card__label">Waktu</div>
+                    </div>
+                    <div class="result-stat-card">
+                        <div class="result-stat-card__icon">⚡</div>
+                        <div class="result-stat-card__value" id="resultAvgTime">0s</div>
+                        <div class="result-stat-card__label">Rata-rata / Soal</div>
+                    </div>
+                </div>
+
+                <div class="new-highscore hidden" id="newHighscore">
+                    <span>🏆</span> Skor Tertinggi Baru! <span>🏆</span>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn-play-again" id="btnPlayAgain">
+                        <span>Main Lagi</span>
+                        <span>🔄</span>
+                    </button>
+                    <button class="btn-home" id="btnHome">
+                        <span>Menu Utama</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
